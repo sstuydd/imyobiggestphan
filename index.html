@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerem'e Ne Kadar Benziyorsun?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="quiz-container">
+
+        <section id="profile-screen">
+
+            <button class="settings-button" type="button">
+                Ayarlar
+            </button>
+
+            <h1>Profilini Oluştur</h1>
+
+            <p>
+                Teste başlamadan önce ismini ve profil fotoğrafını seç.
+            </p>
+
+            <div class="profile-picture-container">
+                <img
+                    id="profile-preview"
+                    src=""
+                    alt="Profil fotoğrafı önizlemesi"
+                >
+            </div>
+
+            <label for="username">İsmin:</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="İsmini yaz"
+                maxlength="20"
+            >
+
+            <label for="profile-picture">Profil fotoğrafın:</label>
+
+            <input
+                type="file"
+                id="profile-picture"
+                accept="image/*"
+            >
+
+            <button id="create-profile-button">
+                Profil Oluştur
+            </button>
+
+        </section>
+        
+        <section id="start-screen">
+
+            <img
+                id="created-profile-picture"
+                src=""
+                alt="Oluşturulan profil fotoğrafı"
+            >
+
+            <h2 id="welcome-text"></h2>
+
+            <p>
+                Soruları cevapla ve Kerem'e ne kadar benzediğini öğren.
+            </p>
+
+            <button id="start-quiz-button">
+                Teste Başla
+            </button>
+
+        </section>
+
+        <section id="quiz-screen">
+
+            <button class="settings-button" type="button">
+                Ayarlar
+            </button>
+
+            <div class="quiz-top-bar">
+                <p id="progress-text"></p>
+                <span id="difficulty-badge"></span>
+            </div>
+
+            <h2 id="question-text"></h2>
+
+            <div id="answer-buttons"></div>
+
+            <div id="live-score">Puan: 0</div>
+
+        </section>
+
+        <section id="result-screen">
+
+            <img
+                id="result-profile-picture"
+                src=""
+                alt="Profil fotoğrafı"
+            >
+
+            <h2 id="result-username"></h2>
+
+            <p>Toplam puanın:</p>
+
+            <div id="result-score"></div>
+
+            <p id="result-message"></p>
+
+            <button id="restart-quiz-button">
+                Testi Tekrar Çöz
+            </button>
+
+        </section>
+
+    </main>
+    
+    <div id="isaac-modal">
+
+    <div class="isaac-modal-content">
+
+        <button id="close-isaac-modal">×</button>
+
+        <p>...</p>
+
+        <a href="#" id="show-isaac-picture">
+            Buraya tıkla
+        </a>
+
+        <img
+            id="isaac-picture"
+            src="isaac.png"
+            alt="Isaac Easter egg"
+        >
+
+    </div>
+
+</div>
+    <div id="settings-modal">
+
+        <div class="settings-modal-content">
+
+            <button id="close-settings-button" type="button">
+                ×
+            </button>
+
+            <h2>Ayarlar</h2>
+
+            <p>Work In Progress...</p>
+
+        </div>
+
+    </div>
+
+    <div id="dark-event-screen">
+        <img
+            src="egg-room.png"
+            alt="Gizli olay"
+            id="dark-event-picture"
+        >
+    </div> 
+    <audio id="dark-event-music" loop>
+        <source src="man.ogg (from Deltarune).mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</body>
+</html>

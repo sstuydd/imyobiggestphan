@@ -1,0 +1,474 @@
+/* Sitenin renklerini buradan kolayca değiştirebilirsin. */
+:root {
+    --background-color: #1c1c2b;
+    --card-color: #ffffff;
+    --main-color: #0011ff;
+    --main-color-dark: #031ba1;
+    --text-color: #202020;
+    --light-text-color: #666666;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.quiz-container {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 35px;
+
+    background-color: var(--card-color);
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+#profile-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+    color: var(--main-color);
+}
+
+p {
+    margin-top: 0;
+    text-align: center;
+    color: var(--light-text-color);
+    line-height: 1.5;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+
+    border: 2px solid #dddddd;
+    border-radius: 10px;
+
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--main-color);
+}
+
+button {
+    margin-top: 10px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--main-color);
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--main-color-dark);
+}
+
+.profile-picture-container {
+    display: flex;
+    justify-content: center;
+}
+
+#profile-preview {
+    display: none;
+
+    width: 130px;
+    height: 130px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 4px solid var(--main-color);
+}
+#start-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    text-align: center;
+}
+
+#created-profile-picture {
+    width: 130px;
+    height: 130px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 4px solid var(--main-color);
+}
+
+#welcome-text {
+    margin: 0;
+    font-size: 28px;
+    color: var(--text-color);
+}
+#quiz-screen {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#progress-text {
+    margin: 0;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--main-color);
+}
+
+#question-text {
+    margin: 0;
+    text-align: center;
+    font-size: 25px;
+    color: var(--text-color);
+}
+
+#answer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-button {
+    width: 100%;
+    margin: 0;
+
+    background-color: white;
+    color: var(--main-color);
+
+    border: 2px solid var(--main-color);
+}
+
+.answer-button:hover {
+    background-color: var(--main-color);
+    color: white;
+}
+.quiz-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#difficulty-badge {
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 1, 2, 3 ve 4. sorular */
+.easy {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 2px solid #22c55e;
+}
+
+/* 5, 6 ve 7. sorular */
+.medium {
+    background-color: #ffedd5;
+    color: #c2410c;
+    border: 2px solid #f97316;
+}
+
+/* 8, 9 ve 10. sorular */
+.hard {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 2px solid #ef4444;
+}
+#result-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    text-align: center;
+}
+
+#result-profile-picture {
+    width: 130px;
+    height: 130px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 4px solid var(--main-color);
+}
+
+#result-username {
+    margin: 0;
+    font-size: 28px;
+    color: var(--text-color);
+}
+
+#result-score {
+    font-size: 60px;
+    font-weight: bold;
+    color: var(--main-color);
+}
+
+#result-message {
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    color: var(--text-color);
+}
+#live-score {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+
+    padding: 12px 18px;
+
+    background-color: white;
+    color: var(--main-color);
+
+    border: 2px solid var(--main-color);
+    border-radius: 12px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+#isaac-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.7);
+
+    z-index: 1000;
+}
+
+#isaac-modal.visible {
+    display: flex;
+}
+
+.isaac-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    background-color: white;
+    border-radius: 18px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.isaac-modal-content p {
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+}
+
+#show-isaac-picture {
+    display: inline-block;
+
+    margin: 10px 0;
+
+    color: blue;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#isaac-picture {
+    display: none;
+
+    width: 100%;
+    margin-top: 20px;
+
+    border-radius: 12px;
+}
+
+#close-isaac-modal {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+
+    margin: 0;
+    padding: 5px 10px;
+
+    background: none;
+    color: black;
+
+    font-size: 27px;
+}
+.settings-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+
+    width: auto;
+    margin: 0;
+    padding: 10px 18px;
+
+    background-color: var(--main-color);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    z-index: 100;
+}
+
+.settings-button:hover {
+    background-color: var(--main-color-dark);
+}
+
+#settings-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.65);
+
+    z-index: 1000;
+}
+
+#settings-modal.visible {
+    display: flex;
+}
+
+.settings-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    min-height: 250px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    background-color: white;
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.settings-modal-content h2 {
+    margin: 0 0 20px;
+    font-size: 30px;
+}
+
+.settings-modal-content p {
+    margin: 0;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+#close-settings-button {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+
+    width: auto;
+    margin: 0;
+    padding: 2px 9px;
+
+    border: none;
+    background: none;
+    color: #222222;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+#close-settings-button:hover {
+    background: none;
+    color: red;
+}
+#dark-event-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: black;
+
+    z-index: 99999;
+}
+
+#dark-event-screen.active {
+    display: flex;
+}
+
+#dark-event-picture {
+    width: min(90vw, 700px);
+    max-height: 90vh;
+
+    object-fit: contain;
+}
